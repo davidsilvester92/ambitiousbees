@@ -1,4 +1,4 @@
-import { Resend } from "resend";
+import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
 
 const CONTACT_EMAIL = "contact@ambitiousbees.co.uk";
@@ -13,7 +13,10 @@ const subjectLabels: Record<string, string> = {
 };
 
 export async function POST(request: Request) {
-  if (!process.env.RESEND_API_KEY) {
+  const gmailUser = process.env.GMAIL_USER;
+  const gmailAppPassword = process.env.GMAIL_APP_PASSWORD;
+
+  if (!gmailUser || !gmailAppPassword) {
     return NextResponse.json(
       { error: "Email service is not configured yet." },
       { status: 503 }
@@ -33,12 +36,16 @@ export async function POST(request: Request) {
 
     const subjectLabel = subjectLabels[subject] ?? "General Enquiry";
 
-    const resend = new Resend(process.env.RESEND_API_KEY);
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: gmailUser,
+        pass: gmailAppPassword,
+      },
+    });
 
-    const { error } = await resend.emails.send({
-      from:
-        process.env.RESEND_FROM_EMAIL ??
-        "Ambitious Bees <onboarding@resend.dev>",
+    await transporter.sendMail({
+      from: `"Ambitious Bees Website" <${gmailUser}>`,
       to: CONTACT_EMAIL,
       replyTo: email,
       subject: `New enquiry: ${subjectLabel}`,
@@ -51,18 +58,11 @@ export async function POST(request: Request) {
       ].join("\n"),
     });
 
-    if (error) {
-      console.error("Resend error:", error);
-      return NextResponse.json(
-        { error: "Failed to send your message. Please try again." },
-        { status: 500 }
-      );
-    }
-
     return NextResponse.json({ success: true });
-  } catch {
+  } catch (error) {
+    console.error("Email send error:", error);
     return NextResponse.json(
-      { error: "Something went wrong. Please try again." },
+      { error: "Failed to send your message. Please try again." },
       { status: 500 }
     );
   }
