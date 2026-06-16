@@ -29,10 +29,10 @@ export default function Contact() {
                   <div>
                     <p className="font-semibold text-forest">Email</p>
                     <a
-                      href="mailto:hello@ambitiousbees.co.uk"
+                      href="mailto:contact@ambitiousbees.co.uk"
                       className="text-earth-light hover:text-honey-dark transition-colors"
                     >
-                      hello@ambitiousbees.co.uk
+                      contact@ambitiousbees.co.uk
                     </a>
                   </div>
                 </li>
@@ -57,10 +57,10 @@ export default function Contact() {
                   <div>
                     <p className="font-semibold text-forest">Phone</p>
                     <a
-                      href="tel:+440000000000"
+                      href="tel:+447896284592"
                       className="text-earth-light hover:text-honey-dark transition-colors"
                     >
-                      Contact us for details
+                      07896 284 592
                     </a>
                   </div>
                 </li>

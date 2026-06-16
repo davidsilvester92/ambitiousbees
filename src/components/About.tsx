@@ -7,6 +7,48 @@ const davidQualifications = [
   "13 years' experience in learning disability & neurodiversity care",
 ];
 
+const jenniferQualifications = [
+  "Fully qualified in floristry & balloon art",
+  "Healthcare experience within the NHS",
+  "Extensive personal experience with SEN children",
+  "First aid trained",
+];
+
+function QualificationList({
+  items,
+  accent,
+}: {
+  items: string[];
+  accent: "honey" | "sage";
+}) {
+  const badgeClass =
+    accent === "honey" ? "bg-honey/30 text-honey-dark" : "bg-sage/30 text-forest";
+
+  return (
+    <ul className="grid sm:grid-cols-2 gap-3">
+      {items.map((qual) => (
+        <li
+          key={qual}
+          className="flex items-start gap-2 text-sm font-semibold text-forest-light"
+        >
+          <span
+            className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${badgeClass}`}
+          >
+            <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                fillRule="evenodd"
+                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                clipRule="evenodd"
+              />
+            </svg>
+          </span>
+          {qual}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function About() {
   return (
     <section id="about" className="py-20 md:py-28 bg-warm-white">
@@ -77,40 +119,45 @@ export default function About() {
           </div>
         </div>
 
-        <div className="mt-12 md:mt-16 p-6 md:p-8 rounded-3xl bg-cream border-2 border-cream-dark">
-          <div className="flex flex-col md:flex-row md:items-start gap-6">
-            <div className="w-16 h-16 rounded-2xl bg-honey/20 border-2 border-honey flex items-center justify-center flex-shrink-0">
-              <span className="font-display text-2xl font-bold text-honey-dark">DS</span>
+        <div className="mt-12 md:mt-16 grid md:grid-cols-2 gap-6 md:gap-8">
+          <div className="p-6 md:p-8 rounded-3xl bg-cream border-2 border-cream-dark">
+            <div className="flex flex-col sm:flex-row sm:items-start gap-6">
+              <div className="w-16 h-16 rounded-2xl bg-honey/20 border-2 border-honey flex items-center justify-center flex-shrink-0">
+                <span className="font-display text-2xl font-bold text-honey-dark">DS</span>
+              </div>
+              <div>
+                <h3 className="font-display text-xl font-bold text-forest mb-1">
+                  David Silvester
+                </h3>
+                <p className="text-sm text-earth-light mb-4">Co-Founder</p>
+                <p className="text-earth-light leading-relaxed mb-5">
+                  With over 13 years of hands-on care experience specialising in learning
+                  disability and neurodiversity, David brings deep professional knowledge
+                  and a genuine understanding of what SEN families need.
+                </p>
+                <QualificationList items={davidQualifications} accent="honey" />
+              </div>
             </div>
-            <div>
-              <h3 className="font-display text-xl font-bold text-forest mb-1">
-                David Silvester
-              </h3>
-              <p className="text-sm text-earth-light mb-4">Co-Founder</p>
-              <p className="text-earth-light leading-relaxed mb-5">
-                With over 13 years of hands-on care experience specialising in learning
-                disability and neurodiversity, David brings deep professional knowledge
-                and a genuine understanding of what SEN families need.
-              </p>
-              <ul className="grid sm:grid-cols-2 gap-3">
-                {davidQualifications.map((qual) => (
-                  <li
-                    key={qual}
-                    className="flex items-start gap-2 text-sm font-semibold text-forest-light"
-                  >
-                    <span className="w-5 h-5 rounded-full bg-honey/30 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <svg className="w-3 h-3 text-honey-dark" fill="currentColor" viewBox="0 0 20 20">
-                        <path
-                          fillRule="evenodd"
-                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                    </span>
-                    {qual}
-                  </li>
-                ))}
-              </ul>
+          </div>
+
+          <div className="p-6 md:p-8 rounded-3xl bg-cream border-2 border-cream-dark">
+            <div className="flex flex-col sm:flex-row sm:items-start gap-6">
+              <div className="w-16 h-16 rounded-2xl bg-sage/30 border-2 border-forest-light flex items-center justify-center flex-shrink-0">
+                <span className="font-display text-2xl font-bold text-forest">JF</span>
+              </div>
+              <div>
+                <h3 className="font-display text-xl font-bold text-forest mb-1">
+                  Jennifer Frost
+                </h3>
+                <p className="text-sm text-earth-light mb-4">Co-Founder</p>
+                <p className="text-earth-light leading-relaxed mb-5">
+                  Jennifer brings creativity and heart to every event. Fully qualified in
+                  floristry and balloon art, with NHS healthcare experience and deep
+                  personal understanding of life with SEN children — she knows what
+                  makes celebrations and gatherings truly special for every family.
+                </p>
+                <QualificationList items={jenniferQualifications} accent="sage" />
+              </div>
             </div>
           </div>
         </div>
