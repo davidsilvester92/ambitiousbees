@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme {
+  --color-honey: #f4a024;
+  --color-honey-light: #ffd666;
+  --color-honey-dark: #d4880a;
+  --color-cream: #fff9ee;
+  --color-cream-dark: #f5e6c8;
+  --color-forest: #2d5a27;
+  --color-forest-light: #4a7c59;
+  --color-sage: #a8c5a0;
+  --color-sage-light: #d4e8cf;
+  --color-sky: #7ec8e3;
+  --color-sky-light: #b8e4f5;
+  --color-earth: #5d4e37;
+  --color-earth-light: #8b7355;
+  --color-warm-white: #fffcf5;
+
+  --font-display: var(--font-fredoka);
+  --font-body: var(--font-nunito);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-warm-white);
+  color: var(--color-earth);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+::selection {
+  background-color: var(--color-honey-light);
+  color: var(--color-forest);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+
+@keyframes buzz {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(2px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fly-1 {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(18px, -24px) rotate(6deg);
+  }
+  66% {
+    transform: translate(-12px, -16px) rotate(-4deg);
+  }
+}
+
+@keyframes fly-2 {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(-20px, -18px) rotate(-5deg);
+  }
+  50% {
+    transform: translate(14px, -30px) rotate(4deg);
+  }
+  75% {
+    transform: translate(-8px, -10px) rotate(-2deg);
+  }
+}
+
+@keyframes fly-3 {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(22px, -20px) rotate(8deg);
+  }
+}
+
+.animate-fly-1 {
+  animation: fly-1 8s ease-in-out infinite;
+}
+
+.animate-fly-2 {
+  animation: fly-2 10s ease-in-out infinite;
+}
+
+.animate-fly-3 {
+  animation: fly-3 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-buzz,
+  .animate-fly-1,
+  .animate-fly-2,
+  .animate-fly-3 {
+    animation: none;
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-buzz {
+  animation: buzz 0.3s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out forwards;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fade-up 0.7s ease-out 0.15s forwards;
+  opacity: 0;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fade-up 0.7s ease-out 0.3s forwards;
+  opacity: 0;
+}
+
+.animate-fade-up-delay-3 {
+  animation: fade-up 0.7s ease-out 0.45s forwards;
+  opacity: 0;
+}
+
+.bee-pattern {
+  background-image: radial-gradient(
+      circle at 20% 80%,
+      var(--color-sage-light) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 20%,
+      var(--color-sky-light) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 40% 40%,
+      var(--color-cream-dark) 0%,
+      transparent 40%
+    );
+}
+
+.honeycomb-bg {
+  background-color: var(--color-cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23f4a024' stroke-width='0.5' opacity='0.08'/%3E%3C/svg%3E");
+}
