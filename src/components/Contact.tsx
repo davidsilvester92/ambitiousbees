@@ -1,4 +1,5 @@
 import SectionHeading from "./SectionHeading";
+import ContactForm from "./ContactForm";
 
 export default function Contact() {
   return (
@@ -101,84 +102,7 @@ export default function Contact() {
             </div>
           </div>
 
-          <form
-            className="p-6 md:p-8 rounded-3xl bg-warm-white border-2 border-cream-dark shadow-sm"
-            action="#"
-            method="POST"
-          >
-            <h3 className="font-display text-xl font-bold text-forest mb-6">
-              Send Us a Message
-            </h3>
-            <div className="space-y-4">
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-semibold text-forest mb-1.5">
-                    Your Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    className="w-full px-4 py-3 rounded-xl border border-cream-dark bg-cream/50 text-earth focus:outline-none focus:ring-2 focus:ring-honey/50 focus:border-honey transition-colors"
-                    placeholder="Your name"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="email" className="block text-sm font-semibold text-forest mb-1.5">
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    className="w-full px-4 py-3 rounded-xl border border-cream-dark bg-cream/50 text-earth focus:outline-none focus:ring-2 focus:ring-honey/50 focus:border-honey transition-colors"
-                    placeholder="you@example.com"
-                  />
-                </div>
-              </div>
-              <div>
-                <label htmlFor="subject" className="block text-sm font-semibold text-forest mb-1.5">
-                  I&apos;m interested in...
-                </label>
-                <select
-                  id="subject"
-                  name="subject"
-                  className="w-full px-4 py-3 rounded-xl border border-cream-dark bg-cream/50 text-earth focus:outline-none focus:ring-2 focus:ring-honey/50 focus:border-honey transition-colors"
-                >
-                  <option value="family-day">SEN Family Day</option>
-                  <option value="sports-club">After-School Sports Club</option>
-                  <option value="birthday">SEN Birthday Party</option>
-                  <option value="other-event">Other SEN Event</option>
-                  <option value="partnership">Partnership Enquiry</option>
-                  <option value="general">General Enquiry</option>
-                </select>
-              </div>
-              <div>
-                <label htmlFor="message" className="block text-sm font-semibold text-forest mb-1.5">
-                  Your Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={5}
-                  required
-                  className="w-full px-4 py-3 rounded-xl border border-cream-dark bg-cream/50 text-earth focus:outline-none focus:ring-2 focus:ring-honey/50 focus:border-honey transition-colors resize-none"
-                  placeholder="Tell us about your event or enquiry..."
-                />
-              </div>
-              <button
-                type="submit"
-                className="w-full py-4 rounded-xl bg-honey text-forest font-display font-bold text-lg hover:bg-honey-dark hover:text-warm-white transition-colors shadow-md shadow-honey/20"
-              >
-                Send Message
-              </button>
-              <p className="text-xs text-earth-light/70 text-center">
-                We&apos;ll get back to you as soon as we can. Usually within 48 hours.
-              </p>
-            </div>
-          </form>
+          <ContactForm />
         </div>
       </div>
     </section>
