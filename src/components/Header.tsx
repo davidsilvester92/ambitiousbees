@@ -1,11 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import BeeLogo from "./BeeLogo";
 
 const navLinks = [
   { href: "#about", label: "About Us" },
-  { href: "#ethos", label: "Our Ethos" },
   { href: "#services", label: "Services" },
   { href: "#gallery", label: "Gallery" },
   { href: "#testimonials", label: "Testimonials" },
@@ -32,21 +30,11 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-warm-white/95 backdrop-blur-md shadow-sm shadow-honey/10"
-          : "bg-transparent"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-gradient-to-b from-[#f0e8da] to-[#f5efe4] backdrop-blur-md border-b border-cream-dark/70 ${
+        scrolled ? "shadow-sm shadow-earth/8" : ""
       }`}
     >
-      <div className="max-w-6xl mx-auto px-5 md:px-8 flex items-center justify-between h-16 md:h-20">
-        <a href="#" className="flex items-center gap-2.5 group min-w-0">
-          <BeeLogo className="w-9 h-9 md:w-10 md:h-10 flex-shrink-0 transition-transform group-hover:scale-110 animate-buzz" />
-          <span className="font-display text-lg sm:text-xl md:text-2xl font-bold text-forest truncate">
-            Ambitious{" "}
-            <span className="text-honey">Bees</span>
-          </span>
-        </a>
-
+      <div className="max-w-6xl mx-auto px-5 md:px-8 flex items-center justify-center h-16 md:h-20 relative">
         <nav className="hidden md:flex items-center gap-1">
           {navLinks.map((link) => (
             <a
@@ -67,7 +55,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="md:hidden p-2.5 rounded-lg text-forest hover:bg-sage-light/50 transition-colors flex-shrink-0"
+          className="md:hidden absolute right-5 p-2.5 rounded-lg text-forest hover:bg-sage-light/50 transition-colors"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
@@ -83,7 +71,7 @@ export default function Header() {
       </div>
 
       {menuOpen && (
-        <nav className="md:hidden bg-warm-white/98 backdrop-blur-md border-t border-cream-dark px-5 py-4 space-y-1">
+        <nav className="md:hidden bg-[#f5efe4]/98 backdrop-blur-md border-t border-cream-dark px-5 py-4 space-y-1">
           {navLinks.map((link) => (
             <a
               key={link.href}

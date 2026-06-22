@@ -1,31 +1,41 @@
-import BeeLogo from "./BeeLogo";
+import Logo from "./Logo";
+
+const quickLinks = [
+  { href: "#about", label: "About Us" },
+  { href: "#services", label: "Services" },
+  { href: "#gallery", label: "Gallery" },
+  { href: "#testimonials", label: "Testimonials" },
+  { href: "#partnerships", label: "Partnerships" },
+  { href: "#contact", label: "Contact" },
+];
+
+const legalLinks = [
+  { href: "#privacy-policy", label: "Privacy Notice" },
+  { href: "#terms", label: "Terms & Conditions" },
+  { href: "#cookies", label: "Cookie Policy" },
+];
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative z-10 bg-forest text-sage-light/80 py-12 md:py-16">
-      <div className="max-w-6xl mx-auto px-5 md:px-8">
-        <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-8">
-          <div className="text-center md:text-left">
-            <div className="flex items-center gap-2.5 justify-center md:justify-start mb-3">
-              <BeeLogo className="w-8 h-8" />
-              <span className="font-display text-xl font-bold text-warm-white">
-                Ambitious <span className="text-honey-light">Bees</span>
-              </span>
+    <footer className="relative z-10 bg-forest text-sage-light/90">
+      <div className="max-w-6xl mx-auto px-5 md:px-8 pt-14 md:pt-16 pb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 mb-12 md:mb-14">
+          <div className="sm:col-span-2 lg:col-span-1">
+            <div className="mb-4">
+              <Logo variant="footer" />
             </div>
-            <p className="text-sm max-w-xs leading-relaxed mx-auto md:mx-0">
-              Big Fun. Inclusive Adventures. Everyone Welcome.
+            <p className="text-sm leading-relaxed text-sage-light/80 max-w-xs mb-4">
+              Inclusive SEN events and experiences for children and families across
+              Hertfordshire.
             </p>
-          </div>
-
-          <div className="flex flex-col items-center md:items-end gap-4">
             <div className="flex gap-3">
               <a
                 href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-11 h-11 rounded-full bg-forest-light/50 flex items-center justify-center hover:bg-honey hover:text-forest transition-colors"
+                className="w-10 h-10 rounded-full bg-forest-light/50 flex items-center justify-center hover:bg-honey hover:text-forest transition-colors"
                 aria-label="Instagram"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -36,7 +46,7 @@ export default function Footer() {
                 href="https://facebook.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-11 h-11 rounded-full bg-forest-light/50 flex items-center justify-center hover:bg-honey hover:text-forest transition-colors"
+                className="w-10 h-10 rounded-full bg-forest-light/50 flex items-center justify-center hover:bg-honey hover:text-forest transition-colors"
                 aria-label="Facebook"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -44,8 +54,119 @@ export default function Footer() {
                 </svg>
               </a>
             </div>
+          </div>
+
+          <div>
+            <h3 className="font-display font-bold text-warm-white text-sm uppercase tracking-wider mb-4">
+              Quick Links
+            </h3>
+            <ul className="space-y-2.5">
+              {quickLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="text-sm text-sage-light/80 hover:text-honey-light transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-display font-bold text-warm-white text-sm uppercase tracking-wider mb-4">
+              Contact
+            </h3>
+            <ul className="space-y-2.5 text-sm text-sage-light/80">
+              <li>
+                <a
+                  href="mailto:contact@ambitiousbees.co.uk"
+                  className="hover:text-honey-light transition-colors"
+                >
+                  contact@ambitiousbees.co.uk
+                </a>
+              </li>
+              <li>
+                <a href="tel:+447896284592" className="hover:text-honey-light transition-colors">
+                  07896 284 592
+                </a>
+              </li>
+              <li>Hertfordshire, United Kingdom</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-display font-bold text-warm-white text-sm uppercase tracking-wider mb-4">
+              Legal
+            </h3>
+            <ul className="space-y-2.5">
+              {legalLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="text-sm text-sage-light/80 hover:text-honey-light transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-sage/20 pt-8 space-y-8">
+          <div id="privacy-policy" className="scroll-mt-28">
+            <h4 className="font-display font-bold text-warm-white text-sm mb-2">
+              Privacy Notice
+            </h4>
+            <p className="text-xs text-sage-light/70 leading-relaxed max-w-4xl">
+              Ambitious Bees (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is committed to protecting
+              your personal data. Information submitted via our contact form (name, email,
+              phone number, and message) is used solely to respond to your enquiry and
+              manage bookings. We do not sell or share your data with third parties except
+              where required to operate our services or by law. You have the right to
+              request access, correction, or deletion of your data by contacting{" "}
+              <a
+                href="mailto:contact@ambitiousbees.co.uk"
+                className="text-honey-light hover:underline"
+              >
+                contact@ambitiousbees.co.uk
+              </a>
+              . For full details, please contact us.
+            </p>
+          </div>
+
+          <div id="terms" className="scroll-mt-28">
+            <h4 className="font-display font-bold text-warm-white text-sm mb-2">
+              Terms &amp; Conditions
+            </h4>
+            <p className="text-xs text-sage-light/70 leading-relaxed max-w-4xl">
+              By using this website and attending Ambitious Bees events, you agree to our
+              event guidelines designed to keep all children and families safe and
+              included. Event bookings may be subject to separate terms provided at the
+              time of booking. We reserve the right to update these terms; continued use
+              of the site constitutes acceptance of any changes.
+            </p>
+          </div>
+
+          <div id="cookies" className="scroll-mt-28">
+            <h4 className="font-display font-bold text-warm-white text-sm mb-2">
+              Cookie Policy
+            </h4>
+            <p className="text-xs text-sage-light/70 leading-relaxed max-w-4xl">
+              This website uses essential cookies required for basic functionality. We do
+              not currently use third-party advertising or tracking cookies. If this
+              changes, we will update this notice accordingly.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-4 border-t border-sage/20">
             <p className="text-xs text-sage/60">
               &copy; {year} Ambitious Bees. All rights reserved.
+            </p>
+            <p className="text-xs text-sage/50">
+              Operated by David Silvester &amp; Jennifer Frost · Hertfordshire, UK
             </p>
           </div>
         </div>

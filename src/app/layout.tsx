@@ -21,7 +21,8 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://ambitiousbees.co.uk"),
   title: "Ambitious Bees | Inclusive SEN Events",
   icons: {
-    icon: "/icon.svg",
+    icon: "/media/ambee1.png",
+    apple: "/media/ambee1.png",
   },
   description:
     "Neuroaffirming, inclusive SEN events for families in Hertfordshire. SEN Family Days, after-school sports clubs, birthday parties and more. Founded by David Silvester & Jennifer Frost.",

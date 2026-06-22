@@ -15,6 +15,9 @@
   --color-earth: #5d4e37;
   --color-earth-light: #8b7355;
   --color-warm-white: #fffcf5;
+  --color-ambitious-blue: #5170ff;
+  --color-ambitious-blue-light: #6b88ff;
+  --color-ambitious-blue-dark: #3d57d9;
 
   --font-display: var(--font-fredoka);
   --font-body: var(--font-nunito);

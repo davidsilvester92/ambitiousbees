@@ -1,4 +1,5 @@
 import BeeLogo from "./BeeLogo";
+import Logo from "./Logo";
 
 export default function Hero() {
   return (
@@ -9,9 +10,6 @@ export default function Hero() {
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-honey-light/15 blur-3xl" />
       </div>
 
-      <div className="absolute top-28 right-[5%] sm:right-[8%] animate-float pointer-events-none">
-        <BeeLogo className="w-12 h-12 sm:w-16 sm:h-16 opacity-50" />
-      </div>
       <div
         className="absolute bottom-32 left-[5%] sm:left-[12%] animate-float pointer-events-none hidden sm:block"
         style={{ animationDelay: "1.5s" }}
@@ -19,48 +17,48 @@ export default function Hero() {
         <BeeLogo className="w-10 h-10 sm:w-12 sm:h-12 opacity-40" />
       </div>
       <div
-        className="absolute top-1/2 right-[15%] animate-fly-2 pointer-events-none hidden md:block"
+        className="absolute top-1/2 left-[3%] animate-fly-2 pointer-events-none hidden lg:block"
         style={{ animationDelay: "2s" }}
       >
         <BeeLogo className="w-10 h-10 opacity-35" />
       </div>
 
-      <div className="relative max-w-6xl mx-auto px-5 md:px-8 pt-28 pb-20 md:pt-36 md:pb-28">
-        <div className="max-w-3xl">
-          <div className="animate-fade-up inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sage-light/60 border border-sage/30 mb-6">
-            <span className="w-2 h-2 rounded-full bg-forest-light animate-pulse" />
-            <span className="text-sm font-semibold text-forest">
-              Inclusive SEN Events · Hertfordshire
-            </span>
+      <div className="relative max-w-6xl mx-auto px-5 md:px-8 pt-28 pb-20 md:pt-36 md:pb-28 w-full">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-6 lg:gap-10 xl:gap-12 items-center">
+          <div className="order-2 md:order-1">
+            <div className="animate-fade-up inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sage-light/60 border border-sage/30 mb-6">
+              <span className="w-2 h-2 rounded-full bg-forest-light animate-pulse" />
+              <span className="text-sm font-semibold text-forest">
+                Inclusive SEN Events · Hertfordshire
+              </span>
+            </div>
+
+            <h1 className="animate-fade-up-delay-1 font-display text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl font-bold text-forest leading-[1.1] mb-6">
+              Where every child{" "}
+              <span className="relative inline-block">
+                <span className="relative z-10 text-honey-dark">belongs</span>
+                <span className="absolute bottom-1 left-0 right-0 h-3 bg-honey-light/50 rounded-full -z-0" />
+              </span>
+            </h1>
+
+            <p className="animate-fade-up-delay-2 text-lg md:text-xl text-earth-light leading-relaxed mb-8 max-w-xl">
+              Ambitious Bees creates joyful, judgement-free environments for children
+              with special educational needs — and their families. We adapt the world
+              around them, never the other way around.
+            </p>
+
+            <div className="animate-fade-up-delay-3">
+              <a
+                href="#services"
+                className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-honey text-forest font-display font-bold text-lg hover:bg-honey-dark hover:text-warm-white transition-all shadow-lg shadow-honey/25 hover:shadow-xl hover:shadow-honey/30 hover:-translate-y-0.5"
+              >
+                Explore Our Events
+              </a>
+            </div>
           </div>
 
-          <h1 className="animate-fade-up-delay-1 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-forest leading-[1.1] mb-6">
-            Where every child{" "}
-            <span className="relative inline-block">
-              <span className="relative z-10 text-honey-dark">belongs</span>
-              <span className="absolute bottom-1 left-0 right-0 h-3 bg-honey-light/50 rounded-full -z-0" />
-            </span>
-          </h1>
-
-          <p className="animate-fade-up-delay-2 text-lg md:text-xl text-earth-light leading-relaxed mb-8 max-w-2xl">
-            Ambitious Bees creates joyful, judgement-free environments for children
-            with special educational needs — and their families. We adapt the world
-            around them, never the other way around.
-          </p>
-
-          <div className="animate-fade-up-delay-3 flex flex-col sm:flex-row gap-4">
-            <a
-              href="#services"
-              className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-honey text-forest font-display font-bold text-lg hover:bg-honey-dark hover:text-warm-white transition-all shadow-lg shadow-honey/25 hover:shadow-xl hover:shadow-honey/30 hover:-translate-y-0.5"
-            >
-              Explore Our Events
-            </a>
-            <a
-              href="#ethos"
-              className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-warm-white/80 border-2 border-sage text-forest font-display font-bold text-lg hover:bg-sage-light/50 transition-all hover:-translate-y-0.5"
-            >
-              Our Philosophy
-            </a>
+          <div className="order-1 md:order-2 flex justify-center md:justify-end animate-fade-up-delay-2">
+            <Logo variant="hero" className="w-full" />
           </div>
         </div>
 
